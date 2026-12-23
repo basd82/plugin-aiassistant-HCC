@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="aiassistant" method="upgrade">
+	<name>PLG_AIASSISTANT_HCC</name>
+	<version>1.0.0</version>
+	<author>Bas van den Dikkenberg</author>
+	<description>PLG_AIASSISTANT_HCC_DESC</description>
+	<namespace path="src">Hcc\Plugin\Aiassistant\Hcc</namespace>
+	<files>
+		<folder plugin="hcc">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="nl-NL">nl-NL/plg_aiassistant_hcc.ini</language>
+		<language tag="en-GB">en-GB/plg_aiassistant_hcc.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" label="PLG_AIASSISTANT_HCC_SETTINGS">
+				<field name="agenda_enabled" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_AIASSISTANT_HCC_AGENDA">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="preferred_host" type="text" default="opensource.hcc.nl" label="PLG_AIASSISTANT_HCC_PREFERRED" />
+				<field name="cache_seconds" type="number" default="900" min="60" max="86400" label="PLG_AIASSISTANT_HCC_CACHE" />
+				<field name="instructions" type="textarea" rows="10" label="PLG_AIASSISTANT_HCC_INSTRUCTIONS" filter="raw" default="" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
